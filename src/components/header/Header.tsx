@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { ArrowRight, LogIn, Menu, Sparkles, X } from "lucide-react";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
+import { Link, useNavigate } from "react-router";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
 
   // Close the mobile menu when the viewport grows past the sm breakpoint
   useEffect(() => {
@@ -26,7 +28,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/70 backdrop-blur-xl">
       <Container className="flex h-14 items-center justify-between sm:h-16">
         {/* Brand */}
-        <a href="/" className="group flex min-w-0 items-center gap-2 sm:gap-2.5">
+        <Link to="/" className="group flex min-w-0 items-center gap-2 sm:gap-2.5">
           <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-indigo-500 via-violet-500 to-fuchsia-500 shadow-lg shadow-violet-500/30 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3 sm:h-9 sm:w-9">
             <Sparkles className="h-4 w-4 text-white sm:h-5 sm:w-5" strokeWidth={2.25} />
           </span>
@@ -37,7 +39,7 @@ export default function Header() {
             </span>{" "}
             Builder
           </span>
-        </a>
+        </Link>
 
         {/* Desktop / tablet actions */}
         <div className="hidden items-center gap-3 sm:flex">
@@ -46,6 +48,7 @@ export default function Header() {
           </Button>
           <Button
             variant="primary"
+            onClick={() => navigate("/builder")}
             rightIcon={
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             }
@@ -90,7 +93,10 @@ export default function Header() {
               rightIcon={
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               }
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                navigate("/builder");
+              }}
             >
               Get Started
             </Button>

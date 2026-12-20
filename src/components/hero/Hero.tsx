@@ -1,10 +1,13 @@
 import { ArrowRight, CheckCircle2, Sparkles, Wand2 } from "lucide-react";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
+import { useNavigate } from "react-router";
 
 const highlights = ["Simple step-by-step editor", "AI writing suggestions", "Download as PDF"];
 
 export default function Hero() {
+  const navigate = useNavigate();
+
   return (
     <section className="relative overflow-hidden">
       {/* Background decoration */}
@@ -39,6 +42,7 @@ export default function Hero() {
             <Button
               size="lg"
               className="w-full sm:w-auto"
+              onClick={() => navigate("/builder")}
               rightIcon={
                 <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" />
               }
