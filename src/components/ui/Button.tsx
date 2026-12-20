@@ -18,7 +18,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 font-semibold text-white shadow-md shadow-violet-500/25 hover:shadow-lg hover:shadow-violet-500/40 hover:brightness-110",
+    "bg-linear-to-r from-indigo-600 via-violet-600 to-fuchsia-600 font-semibold text-white shadow-md shadow-violet-500/25 hover:shadow-lg hover:shadow-violet-500/40 hover:brightness-110",
   secondary: "bg-slate-900 text-white shadow-sm hover:bg-slate-800",
   outline:
     "border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900",

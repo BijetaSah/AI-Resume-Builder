@@ -1,4 +1,5 @@
 import { Sparkles } from "lucide-react";
+import Container from "../ui/Container";
 
 const links = [
   { label: "Features", href: "#features" },
@@ -10,9 +11,9 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-slate-200 bg-white/70">
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-8 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
+      <Container className="flex flex-col items-center gap-4 py-8 sm:flex-row sm:justify-between">
         <a href="/" className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-linear-to-br from-indigo-500 via-violet-500 to-fuchsia-500">
             <Sparkles className="h-4 w-4 text-white" />
           </span>
           <span className="text-sm font-semibold text-slate-900">AI Resume Builder</span>
@@ -31,7 +32,7 @@ export default function Footer() {
         </nav>
 
         <p className="text-sm text-slate-500">© {year} AI Resume Builder</p>
-      </div>
+      </Container>
     </footer>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, LogIn, Menu, Sparkles, X } from "lucide-react";
 import Button from "../ui/Button";
+import Container from "../ui/Container";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -23,15 +24,15 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/70 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:h-16 sm:px-6 lg:px-8">
+      <Container className="flex h-14 items-center justify-between sm:h-16">
         {/* Brand */}
         <a href="/" className="group flex min-w-0 items-center gap-2 sm:gap-2.5">
-          <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 shadow-lg shadow-violet-500/30 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3 sm:h-9 sm:w-9">
+          <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-indigo-500 via-violet-500 to-fuchsia-500 shadow-lg shadow-violet-500/30 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3 sm:h-9 sm:w-9">
             <Sparkles className="h-4 w-4 text-white sm:h-5 sm:w-5" strokeWidth={2.25} />
           </span>
           <span className="truncate text-base font-bold tracking-tight text-slate-900 sm:text-lg">
             AI{" "}
-            <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-indigo-600 via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">
               Resume
             </span>{" "}
             Builder
@@ -64,7 +65,7 @@ export default function Header() {
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
-      </div>
+      </Container>
 
       {/* Mobile menu */}
       <div
@@ -74,7 +75,7 @@ export default function Header() {
         }`}
       >
         <div className="min-h-0">
-          <div className="flex flex-col gap-2 border-t border-slate-200/70 px-4 py-4">
+          <Container className="flex flex-col gap-2 border-t border-slate-200/70 py-4">
             <Button
               variant="outline"
               fullWidth
@@ -93,7 +94,7 @@ export default function Header() {
             >
               Get Started
             </Button>
-          </div>
+          </Container>
         </div>
       </div>
     </header>
