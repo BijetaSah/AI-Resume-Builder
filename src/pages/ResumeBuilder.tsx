@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
-import { Link } from "react-router";
-import { AlertCircle, ArrowLeft, CheckCircle2, Save } from "lucide-react";
+import { Link, useNavigate } from "react-router";
+import { AlertCircle, ArrowLeft, Cloud, Eye, History, X } from "lucide-react";
 import Button from "../components/ui/Button";
 import Container from "../components/ui/Container";
 import PersonalInfoSection from "../components/builder/PersonalInfoSection";
@@ -9,27 +9,44 @@ import SummarySection from "../components/builder/SummarySection";
 import ExperienceSection from "../components/builder/ExperienceSection";
 import EducationSection from "../components/builder/EducationSection";
 import SkillsSection from "../components/builder/SkillsSection";
+import useResumeAutosave from "../hooks/useResumeAutosave";
+import { clearResumeDraft, loadResumeDraft, saveResumeDraft } from "../utils/resumeStorage";
 import { defaultResumeValues, type ResumeFormValues } from "../types/resume";
 
+const formatTime = (date: Date) =>
+  date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+
 export default function ResumeBuilder() {
-  const [saved, setSaved] = useState(false);
+  // Read the saved draft once, before the form is created
+  const [draft] = useState(loadResumeDraft);
+  const [showRestored, setShowRestored] = useState(draft !== null);
+  const navigate = useNavigate();
 
   const methods = useForm<ResumeFormValues>({
-    defaultValues: defaultResumeValues,
+    defaultValues: draft?.data ?? defaultResumeValues,
     mode: "onTouched", // show an error once the user leaves a field, then update it as they type
   });
   const {
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting, submitCount },
   } = methods;
 
+  const lastSavedAt = useResumeAutosave(methods, draft?.savedAt ?? null);
   const hasErrors = Object.keys(errors).length > 0;
 
   const onSubmit = (data: ResumeFormValues) => {
-    // The resume preview step will use this data. For now we confirm the form is valid.
-    console.log("Resume data:", data);
-    setSaved(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // Save immediately (don't wait for the autosave delay), then show the resume
+    saveResumeDraft(data);
+    navigate("/preview");
+  };
+
+  const clearForm = () => {
+    if (!window.confirm("Clear the form? This also deletes your saved draft.")) return;
+    // Pass the empty values explicitly: reset() alone would go back to the restored draft
+    reset(defaultResumeValues);
+    clearResumeDraft();
+    setShowRestored(false);
   };
 
   return (
@@ -43,21 +60,40 @@ export default function ResumeBuilder() {
           Back to home
         </Link>
 
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-          Build your resume
-        </h1>
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+            Build your resume
+          </h1>
+          <p
+            aria-live="polite"
+            className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 sm:text-sm"
+          >
+            <Cloud className="h-4 w-4" />
+            {lastSavedAt ? `Draft saved · ${formatTime(lastSavedAt)}` : "Changes save automatically"}
+          </p>
+        </div>
         <p className="mt-2 text-slate-600 dark:text-slate-400">
           Fill in your details below. Fields marked with <span className="text-rose-500">*</span> are
-          required.
+          required. Your progress is saved in this browser.
         </p>
 
-        {saved && !hasErrors && (
+        {showRestored && draft && (
           <div
             role="status"
-            className="mt-6 flex items-start gap-3 rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 p-4 text-sm text-emerald-800 dark:text-emerald-300"
+            className="mt-6 flex items-start gap-3 rounded-xl border border-violet-200 dark:border-violet-500/30 bg-violet-50 dark:bg-violet-500/10 p-4 text-sm text-violet-800 dark:text-violet-300"
           >
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
-            <p>Your details look good and have been saved.</p>
+            <History className="mt-0.5 h-5 w-5 shrink-0" />
+            <p className="flex-1">
+              We restored your draft from {formatTime(draft.savedAt)}. Pick up where you left off.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowRestored(false)}
+              aria-label="Dismiss"
+              className="rounded-md p-0.5 transition-colors hover:bg-violet-100 dark:hover:bg-violet-500/20"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
         )}
 
@@ -80,18 +116,11 @@ export default function ResumeBuilder() {
             <SkillsSection />
 
             <div className="flex flex-col-reverse gap-3 border-t border-slate-200 dark:border-slate-800 pt-6 sm:flex-row sm:justify-end">
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => {
-                  methods.reset();
-                  setSaved(false);
-                }}
-              >
+              <Button type="button" variant="ghost" onClick={clearForm}>
                 Clear form
               </Button>
-              <Button type="submit" size="lg" loading={isSubmitting} leftIcon={<Save className="h-5 w-5" />}>
-                Save details
+              <Button type="submit" size="lg" loading={isSubmitting} leftIcon={<Eye className="h-5 w-5" />}>
+                Save &amp; preview
               </Button>
             </div>
           </form>

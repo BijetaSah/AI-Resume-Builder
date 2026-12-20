@@ -26,7 +26,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/70 dark:border-slate-800/70 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 print:hidden border-b border-slate-200/70 dark:border-slate-800/70 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl">
       <Container className="flex h-14 items-center justify-between sm:h-16">
         {/* Brand */}
         <Link to="/" className="group flex min-w-0 items-center gap-2 sm:gap-2.5">
