@@ -1,6 +1,7 @@
 import { useFormContext, useWatch } from "react-hook-form";
 import { FileText } from "lucide-react";
 import Textarea from "../ui/Textarea";
+import AiWriteButton from "../ui/AiWriteButton";
 import FormSection from "./FormSection";
 import { rules, SUMMARY_MAX, SUMMARY_MIN } from "../../utils/validation";
 import type { ResumeFormValues } from "../../types/resume";
@@ -28,6 +29,7 @@ export default function SummarySection() {
         placeholder="Frontend developer with 2 years of experience building responsive web apps using React and TypeScript..."
         hint={`At least ${SUMMARY_MIN} characters.`}
         error={errors.summary?.message}
+        action={<AiWriteButton />}
         {...register("summary", rules.summary)}
       />
     </FormSection>

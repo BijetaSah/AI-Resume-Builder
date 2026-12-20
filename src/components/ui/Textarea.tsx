@@ -1,4 +1,4 @@
-import { useId, type ComponentProps } from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 import { AlertCircle } from "lucide-react";
 
 export interface TextareaProps extends ComponentProps<"textarea"> {
@@ -7,6 +7,8 @@ export interface TextareaProps extends ComponentProps<"textarea"> {
   hint?: string;
   /** Current length, shown as a counter next to the label */
   count?: number;
+  /** Extra control shown at the end of the label row, e.g. a "Write with AI" button */
+  action?: ReactNode;
 }
 
 export default function Textarea({
@@ -14,6 +16,7 @@ export default function Textarea({
   error,
   hint,
   count,
+  action,
   maxLength,
   required,
   className = "",
@@ -27,17 +30,20 @@ export default function Textarea({
 
   return (
     <div className={className}>
-      <div className="flex items-baseline justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <label htmlFor={inputId} className="block text-sm font-medium text-slate-700 dark:text-slate-300">
           {label}
           {required && <span className="ml-0.5 text-rose-500">*</span>}
         </label>
-        {count !== undefined && (
-          <span className="text-xs text-slate-400 dark:text-slate-500">
-            {count}
-            {maxLength ? ` / ${maxLength}` : ""}
-          </span>
-        )}
+        <div className="flex items-center gap-3">
+          {count !== undefined && (
+            <span className="text-xs text-slate-400 dark:text-slate-500">
+              {count}
+              {maxLength ? ` / ${maxLength}` : ""}
+            </span>
+          )}
+          {action}
+        </div>
       </div>
       <textarea
         id={inputId}

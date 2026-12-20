@@ -3,6 +3,7 @@ import { Briefcase, Plus, Trash2 } from "lucide-react";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
 import Textarea from "../ui/Textarea";
+import AiWriteButton from "../ui/AiWriteButton";
 import FormSection from "./FormSection";
 import { currentMonth, DESCRIPTION_MAX, DESCRIPTION_MIN, endDateRule, rules } from "../../utils/validation";
 import { emptyExperience, type ResumeFormValues } from "../../types/resume";
@@ -129,6 +130,7 @@ function ExperienceItem({ index, onRemove }: { index: number; onRemove: () => vo
           placeholder="Built reusable UI components with React and Tailwind CSS, improving page load time..."
           hint={`At least ${DESCRIPTION_MIN} characters. Describe what you did and the impact.`}
           error={e?.description?.message}
+          action={<AiWriteButton />}
           {...register(`experience.${index}.description`, rules.description)}
         />
       </div>
