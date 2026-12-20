@@ -29,7 +29,7 @@ export default function SkillsSection() {
           {skills.map((skill, i) => (
             <li
               key={`${skill}-${i}`}
-              className="rounded-full bg-violet-100 px-3 py-1 text-xs font-medium text-violet-700"
+              className="rounded-full bg-violet-100 dark:bg-violet-500/15 px-3 py-1 text-xs font-medium text-violet-700 dark:text-violet-300"
             >
               {skill}
             </li>

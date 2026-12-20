@@ -41,16 +41,16 @@ export default function Features() {
       <Container>
         {/* Section heading */}
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold tracking-wide text-violet-700 uppercase sm:text-sm">
+          <span className="inline-flex items-center rounded-full bg-violet-100 dark:bg-violet-500/15 px-3 py-1 text-xs font-semibold tracking-wide text-violet-700 dark:text-violet-300 uppercase sm:text-sm">
             Features
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Everything you need to{" "}
-            <span className="bg-linear-to-r from-indigo-600 via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-indigo-600 via-violet-600 to-fuchsia-600 bg-clip-text text-transparent dark:from-indigo-400 dark:via-violet-400 dark:to-fuchsia-400">
               build your resume
             </span>
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">
             A simple set of tools to write, preview and download your resume in one place.
           </p>
         </div>
@@ -60,15 +60,15 @@ export default function Features() {
           {features.map(({ icon: Icon, title, description, gradient }) => (
             <div
               key={title}
-              className="group rounded-2xl border border-slate-200 bg-white/80 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-lg"
+              className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-200 dark:hover:border-violet-500/40 hover:shadow-lg"
             >
               <span
                 className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-linear-to-br ${gradient} shadow-md transition-transform duration-300 group-hover:scale-110`}
               >
                 <Icon className="h-5 w-5 text-white" />
               </span>
-              <h3 className="mt-5 text-base font-semibold text-slate-900">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{description}</p>
+              <h3 className="mt-5 text-base font-semibold text-slate-900 dark:text-white">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{description}</p>
             </div>
           ))}
         </div>

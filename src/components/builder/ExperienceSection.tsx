@@ -28,7 +28,7 @@ export default function ExperienceSection() {
       }
     >
       {fields.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
+        <p className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-sm text-slate-500 dark:text-slate-400">
           No experience added.
         </p>
       ) : (
@@ -62,13 +62,13 @@ function ExperienceItem({ index, onRemove }: { index: number; onRemove: () => vo
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5">
+    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 p-4 sm:p-5">
       <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-slate-700">Experience {index + 1}</h3>
+        <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300">Experience {index + 1}</h3>
         <button
           type="button"
           onClick={onRemove}
-          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-rose-600 transition-colors hover:bg-rose-50 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
+          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-rose-600 dark:text-rose-400 transition-colors hover:bg-rose-50 dark:hover:bg-rose-500/10 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
         >
           <Trash2 className="h-3.5 w-3.5" />
           Remove
@@ -111,10 +111,10 @@ function ExperienceItem({ index, onRemove }: { index: number; onRemove: () => vo
           />
         )}
 
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700 sm:col-span-2">
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-slate-300 sm:col-span-2">
           <input
             type="checkbox"
-            className="h-4 w-4 rounded border-slate-300 accent-violet-600"
+            className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 accent-violet-600"
             {...register(`experience.${index}.currentlyWorking`, { onChange: revalidateEndDate })}
           />
           I currently work here

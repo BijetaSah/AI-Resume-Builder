@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+/* Dark mode follows a "dark" class on <html> (set by ThemeProvider) instead of only the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Lets the browser style native controls (scrollbars, date pickers, checkboxes) to match the theme */
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+  background-color: var(--color-slate-950); /* no white edge when scrolling past the page */
+}
