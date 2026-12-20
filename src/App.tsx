@@ -1,3 +1,3 @@
 export default function App() {
-  return <div>AI resue builder</div>;
+  return <div className="text-red-900">AI resue builder</div>;
 }
